@@ -305,21 +305,48 @@ BLEデバイスに接続後、基板上のLEDが消灯します。次にキャ�
 +css
  -ui-set.css
 +img
- -
- - 
+ -lock.png
+ -unlock.png
 +js
- -
+ -app.js
 +script
  -
 +README.md
 +index.html
 ```
-jsフォルダが存在しています。
-
-
-
+jsフォルダ内のapp.jsを編集することでアプリケーションの実装を行って行きます。app.jsはメソッド単位で穴埋め式になっていますので、本章の各セクションに従って、各メソッドの処理を埋めていってください。
 
 ## BLEデバイスとの接続
+
+まずはWEB Bluetooth APIを使い、デバイスとの接続処理を記載します。デバイスとの接続処理はindex.htmlで定義されているconnectボタンを押下した場合に発生します。connectボタンを押下するとapp.jsのconnectファンクションが呼び出されます。その中に記載されているrequestDeviceファンクションを実装して行きます。ここではBLEデバイスのスキャンと接続、サービスとキャラクタリスティックの探索まで行っています。
+
+```javascript
+function requestDevice(){
+        navigator.bluetooth.requestDevice( //(1)
+            { acceptAllDevices:true,optionalServices:[LockServiceUUID] } //(2)
+         ) 
+        .then(device => {
+            lockDevice = device; 
+            lockDevice.addEventListener('gattserverdisconnected', onDisconnected); //(3)
+            return device.gatt.connect(); //(4)
+        })                     
+        .then(server => server.getPrimaryService(LockServiceUUID)) //(5)
+        .then(service => { 
+            return Promise.all([ //(6)
+                service.getCharacteristic(LockCharacteristicUUID) //(7)
+                  .then(characteristic => lockStatusCharacteristic = characteristic),
+                service.getCharacteristic(BeepCharacteristicUUID) 
+                  .then( characteristic => beepCharacteristic = characteristic),
+              ]);
+        })
+    }
+```
+
+コードについて解説して行きます。
+
+(1) WEB Bluetooth APIの接続処理の開始ファンクションです。
+この行が呼ばれるとブラウザ上でWEB Bluetooth APIのダイアログが表示されデバイスのスキャンが開始されます。引数にはスキャン時のフィルタや各種設定を指定することができます。
+
 ## BLEデバイスとの切断
 ## 値を読み取る(Readの実装)
 ## デバイスからのNotification(Subscribeの実装)
