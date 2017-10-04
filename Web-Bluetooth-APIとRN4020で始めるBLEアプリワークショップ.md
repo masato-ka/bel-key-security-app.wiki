@@ -421,19 +421,69 @@ $scope.disconnect = function(){
 ```javascript
     $scope.subscribe = function(){
         if(isSubscribe === false){
-            lockStatusCharacteristic.addEventListener("characteristicvaluechanged", onSubscribeLockInfo);//（1）データを受信した場合に実行されるイベントリスナを登録
+            lockStatusCharacteristic.addEventListener("characteristicvaluechanged", onSubscribeLockInfo);//（1）
             $scope.subscribeUILabel = "Unsubscribe";
             isSubscribe = true;
-            return lockStatusCharacteristic.startNotifications();//（2）デバイスにNotifyの開始を指示
+            return lockStatusCharacteristic.startNotifications();//(2)
         }else{
             $scope.subscribeUILabel = "Subscribe";
-            return lockStatusCharacteristic.stopNotifications();//(3)Notifyの実施を停止        
+            return lockStatusCharacteristic.stopNotifications();//(3)
         }
 
     }
 
 ```
 
-(1) はじめにNotifyを受信した場合の処理をイベントリスなとして登録します。ここでは
+(1) データを受信した場合に実行されるイベントリスナを登録
+　はじめにNotifyを受信した場合の処理をイベントリスなとして登録します。イベントリスナの処理は```onSubscribeLockInfo```に実装します。
+(2) デバイスにNotifyの開始を指示
+　デバイスに対してNotifyの開始を支持します。これ以降、デバイスからは一定の間隔でデータが送信されます。今回の場合は1秒間隔でデータが飛んできます。
+(3) Notifyの実施を停止
+　デバイスへNotifyの停止を支持します。
+
+
+デバイスからのデータ受信時に実行されるonSubscribeInfoファンクションは以下のように実装します。こちらも実装を行ってください。実装内容は以下のようになっています。
+
+```
+function onSubscribeLockInfo(event){ //(1)
+    let lockValue = event.target.value.getUint8(0); //(2)
+    if(lockValue == 2){
+        $scope.statusImgPath = "./img/lock.png"
+        $scope.message = "Lock"
+        doBeep(false);
+            
+    }else{
+        $scope.statusImgPath = "./img/unlock.png"
+        $scope.message = "Unlock"
+        doBeep(isBeep);
+    }
+    $scope.$apply();
+}
+```
+
+(1) イベントリスナの定義
+　イベントリスナは引数をひとつとります。今回は```event```としました。
+(2) データの取り出し
+　(1)で取得したeventからデータを取得します。Readの場合と同じようにDataViewオブジェクトとして取り扱います。
 
 ## デバイスに値を書き込む(Writeの実装)
+　最後に、デバイスへのデータの送信を行います。```onSubscribeLockInfo```ファンクション中でdoBeepというファンクションが呼ばれています。このファンクションにブザーを鳴らす処理を追加して行きます。
+
+```
+function doBeep(event){
+    if(event===true){
+        value = new Uint8Array([0x04]);//(1)
+        beepCharacteristic.writeValue(value);(2)            
+    }else{
+        value = new Uint8Array([0x00]);
+        beepCharacteristic.writeValue(value);            
+    }
+}
+```
+
+(1) 送信データの作成
+　送信データはUint8Arrayオブジェクトとして表現します。バイト配列を引数に与えてください。今回は1byteなので要素数は1です。
+
+(2) データの書き込み
+　データの書き込みは```writeValue```ファンクションを利用します。先ほどのUint8Arrayを引数に与えます。ここで、キャラクタリスティックがこれまでと違いbeepCharacteristicになっていることに注意してください。
+
