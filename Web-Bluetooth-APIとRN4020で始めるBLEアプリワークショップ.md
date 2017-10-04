@@ -374,8 +374,26 @@ service.getCharacteristic(LockCharacteristicUUID)
 $scope.disconnectに以下のコードを記載します。
 
 '''javascript
+$scope.disconnect = function(){
+    if(lockDevice.gatt.connected === true){//(1)
+        lockDevice.gatt.disconnect();//(2)
+        lockDevice=null;
+    }
+}
 '''
 
+(1) デバイスへの接続状態を確認します。```true```の場合は接続中です。
+
+(2) デバイスの切断処理を実行します。
+
+
 ## 値を読み取る(Readの実装)
+
+センサの値の読み取り処理を実行します。UI上から「Read」ボタンを押下した場合に$scope.readが呼ばれます。ここにキャラクタリスティックから値を読み取る処理を記述します。
+
+```javascript
+
+```
+
 ## デバイスからのNotification(Subscribeの実装)
 ## デバイスに値を書き込む(Writeの実装)
