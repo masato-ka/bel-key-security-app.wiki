@@ -356,10 +356,26 @@ function requestDevice(){
 
 (4) '''device.gatt.commect()''' を実行してデバイスとの接続を実行します。
 
-(4) ザービスのUUIDを指定して、ザービスのオブジェクトを取得します。
+(5) サービスのUUIDを指定して、ザービスのオブジェクトを取得します。
 
-(5) 
+(6) （5）で検索されたさーびすからキャラクタリスティックを取得します。今回はセンサの情報を取得するキャラクタリスティックとブザーを鳴らすためのキャラクタリスティックの2つを取得します。通常1つのキャラクタリスティックのみを取得するには以下のように記載します。
+
+```
+service.getCharacteristic(LockCharacteristicUUID)
+    .then(characteristic => lockStatusCharacteristic = characteristic),
+
+```
+
+取得したキャラクタリスティックでは変数に格納します。以降の処理では格納したキャラクタリスティックに対して操作を行なって行きます。
+
 ## BLEデバイスとの切断
+
+続いてBLEデバイスを切断するコードを書いて行きましょう。画面上の「Disconnect」を押下した場合に切断を行うようにします。app.js上では
+$scope.disconnectに以下のコードを記載します。
+
+'''javascript
+'''
+
 ## 値を読み取る(Readの実装)
 ## デバイスからのNotification(Subscribeの実装)
 ## デバイスに値を書き込む(Writeの実装)
