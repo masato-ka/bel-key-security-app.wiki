@@ -24,11 +24,16 @@
 
 以下の写真のように配線を行っていきます。
 
-図 2-1 配線例
+* 図 2-1
+
+![回路図写真](https://raw.githubusercontent.com/wiki/masato-ka/bel-key-security-app/img/2-1.JPG)
 
 実体配線図は以下のようになっています
 
-図 2-2 実体配線図
+* 図 2-2
+
+![実体配線図](https://raw.githubusercontent.com/wiki/masato-ka/bel-key-security-app/img/2-1.png)
+
 
 ## 2.1.3 USBシリアル変換との接続
 
