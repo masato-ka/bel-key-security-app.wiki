@@ -88,14 +88,14 @@ service.getCharacteristic(LockCharacteristicUUID)
 続いてBLEデバイスを切断するコードを書いて行きましょう。画面上の「Disconnect」を押下した場合に切断を行うようにします。app.js上では
 $scope.disconnectに以下のコードを記載します。
 
-'''javascript
+```javascript
 $scope.disconnect = function(){
     if(lockDevice.gatt.connected === true){//(1)
         lockDevice.gatt.disconnect();//(2)
         lockDevice=null;
     }
 }
-'''
+```
 
 ## 3.3.2 切断処理の解説
 
