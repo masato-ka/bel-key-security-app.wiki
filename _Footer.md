@@ -1,1 +1,1 @@
-©︎ masato-ka 2017
+©︎ 2017 masato-ka 
