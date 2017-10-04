@@ -73,7 +73,7 @@ function requestDevice(){
 
 (6) （5）で検索されたさーびすからキャラクタリスティックを取得します。今回はセンサの情報を取得するキャラクタリスティックとブザーを鳴らすためのキャラクタリスティックの2つを取得します。通常1つのキャラクタリスティックのみを取得するには以下のように記載します。
 
-```
+```javascript
 service.getCharacteristic(LockCharacteristicUUID)
     .then(characteristic => lockStatusCharacteristic = characteristic),
 
@@ -170,7 +170,7 @@ $scope.disconnect = function(){
 
 デバイスからのデータ受信時に実行されるonSubscribeInfoファンクションは以下のように実装します。こちらも実装を行ってください。実装内容は以下のようになっています。
 
-```
+```javascript
 function onSubscribeLockInfo(event){ //(1)
     let lockValue = event.target.value.getUint8(0); //(2)
     if(lockValue == 2){
