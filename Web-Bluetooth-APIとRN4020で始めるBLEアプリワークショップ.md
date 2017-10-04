@@ -418,7 +418,22 @@ $scope.disconnect = function(){
 
 キャラクタリスティックからNotificationをうけとる処理を記載します。UIの「Subscribe」を押下した場合にNotificationを開始するように$scope.subscribeに以下を記述します。
 
+```javascript
+    $scope.subscribe = function(){
+        if(isSubscribe === false){
+            lockStatusCharacteristic.addEventListener("characteristicvaluechanged", onSubscribeLockInfo);//（1）データを受信した場合に実行されるイベントリスナを登録
+            $scope.subscribeUILabel = "Unsubscribe";
+            isSubscribe = true;
+            return lockStatusCharacteristic.startNotifications();//（2）デバイスにNotifyの開始を指示
+        }else{
+            $scope.subscribeUILabel = "Subscribe";
+            return lockStatusCharacteristic.stopNotifications();//(3)Notifyの実施を停止        
+        }
+
+    }
+
 ```
-```
+
+(1) はじめにNotifyを受信した場合の処理をイベントリスなとして登録します。ここでは
 
 ## デバイスに値を書き込む(Writeの実装)
