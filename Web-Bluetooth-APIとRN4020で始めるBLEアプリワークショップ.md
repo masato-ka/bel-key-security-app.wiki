@@ -392,8 +392,33 @@ $scope.disconnect = function(){
 センサの値の読み取り処理を実行します。UI上から「Read」ボタンを押下した場合に$scope.readが呼ばれます。ここにキャラクタリスティックから値を読み取る処理を記述します。
 
 ```javascript
+    $scope.read = function(){
 
+        lockStatusCharacteristic.readValue().then(value=>{ //(1)
+            var lockValue = value.getUint8(0);//(2)
+            if(lockValue == 2){//(3)
+                $scope.statusImgPath = "./img/lock.png";
+                $scope.message = "Lock";
+            }else{
+                $scope.statusImgPath = "./img/unlock.png";
+                $scope.message = "Unlock";
+            }
+        })
+
+    }
 ```
 
+(1) キャラクタリスティックのreadValueファンクションを呼び出し現在の値を取得します。結果は後続のthenにvalueとして渡されます。
+
+(2) BLEから取得されるデータはバイナリデータとなります。 JavaScriptではDataViewオブジェクトとして表示されるため、１バイトの整数値として値を取り出しています。
+
+(3) 取り出した値を使いUIを変更する処理を記載します。今回はホールセンサがPIO2に付いています。そのため、入力があると4（0x04）が帰り、それ以外は0となります。
+
 ## デバイスからのNotification(Subscribeの実装)
+
+キャラクタリスティックからNotificationをうけとる処理を記載します。UIの「Subscribe」を押下した場合にNotificationを開始するように$scope.subscribeに以下を記述します。
+
+```
+```
+
 ## デバイスに値を書き込む(Writeの実装)
