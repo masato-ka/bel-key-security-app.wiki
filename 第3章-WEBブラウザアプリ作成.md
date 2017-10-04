@@ -29,6 +29,8 @@ jsフォルダ内のapp.jsを編集することでアプリケーションの実
 
 # 3.1 BLEデバイスとの接続
 
+## 3.1.1 接続処理の記載
+
 まずはWEB Bluetooth APIを使い、デバイスとの接続処理を記載します。デバイスとの接続処理はindex.htmlで定義されているconnectボタンを押下した場合に発生します。connectボタンを押下するとapp.jsのconnectファンクションが呼び出されます。その中に記載されているrequestDeviceファンクションを実装して行きます。ここではBLEデバイスのスキャンと接続、サービスとキャラクタリスティックの探索まで行っています。
 
 ```javascript
@@ -53,7 +55,7 @@ function requestDevice(){
     }
 ```
 
-コードについて解説して行きます。
+## 3.1.2 接続処理の説明
 
 (1) WEB Bluetooth APIの接続処理の開始ファンクションです。
  この行が呼ばれるとブラウザ上でWEB Bluetooth APIのダイアログが表示されデバイスのスキャンが開始されます。
@@ -79,7 +81,9 @@ service.getCharacteristic(LockCharacteristicUUID)
 
 取得したキャラクタリスティックでは変数に格納します。以降の処理では格納したキャラクタリスティックに対して操作を行なって行きます。
 
-# 3.1 BLEデバイスとの切断
+# 3.2 BLEデバイスとの切断
+
+## 3.2.1 切断処理の記述
 
 続いてBLEデバイスを切断するコードを書いて行きましょう。画面上の「Disconnect」を押下した場合に切断を行うようにします。app.js上では
 $scope.disconnectに以下のコードを記載します。
@@ -93,12 +97,16 @@ $scope.disconnect = function(){
 }
 '''
 
+## 3.2.2 切断処理の解説
+
 (1) デバイスへの接続状態を確認します。```true```の場合は接続中です。
 
 (2) デバイスの切断処理を実行します。
 
 
 # 3.3 値を読み取る(Readの実装)
+
+## 3.3.1 Read処理の実装
 
 センサの値の読み取り処理を実行します。UI上から「Read」ボタンを押下した場合に$scope.readが呼ばれます。ここにキャラクタリスティックから値を読み取る処理を記述します。
 
@@ -119,6 +127,8 @@ $scope.disconnect = function(){
     }
 ```
 
+## 3.3.2 Read処理の説明
+
 (1) キャラクタリスティックのreadValueファンクションを呼び出し現在の値を取得します。結果は後続のthenにvalueとして渡されます。
 
 (2) BLEから取得されるデータはバイナリデータとなります。 JavaScriptではDataViewオブジェクトとして表示されるため、１バイトの整数値として値を取り出しています。
@@ -126,6 +136,8 @@ $scope.disconnect = function(){
 (3) 取り出した値を使いUIを変更する処理を記載します。今回はホールセンサがPIO2に付いています。そのため、入力があると4（0x04）が帰り、それ以外は0となります。
 
 # 3.4 デバイスからのNotification(Subscribeの実装)
+
+## 3.4.1 Notify処理の実装
 
 キャラクタリスティックからNotificationをうけとる処理を記載します。UIの「Subscribe」を押下した場合にNotificationを開始するように$scope.subscribeに以下を記述します。
 
@@ -145,6 +157,8 @@ $scope.disconnect = function(){
 
 ```
 
+## 3.4.2 Notify処理の説明
+
 (1) データを受信した場合に実行されるイベントリスナを登録
 　はじめにNotifyを受信した場合の処理をイベントリスなとして登録します。イベントリスナの処理は```onSubscribeLockInfo```に実装します。
 (2) デバイスにNotifyの開始を指示
@@ -152,6 +166,7 @@ $scope.disconnect = function(){
 (3) Notifyの実施を停止
 　デバイスへNotifyの停止を支持します。
 
+## 3.4.3 イベントリスナの実装
 
 デバイスからのデータ受信時に実行されるonSubscribeInfoファンクションは以下のように実装します。こちらも実装を行ってください。実装内容は以下のようになっています。
 
@@ -171,6 +186,7 @@ function onSubscribeLockInfo(event){ //(1)
     $scope.$apply();
 }
 ```
+## 3.4.4 イベントリスナの説明
 
 (1) イベントリスナの定義
 　イベントリスナは引数をひとつとります。今回は```event```としました。
@@ -178,9 +194,12 @@ function onSubscribeLockInfo(event){ //(1)
 　(1)で取得したeventからデータを取得します。Readの場合と同じようにDataViewオブジェクトとして取り扱います。
 
 # 3.5 デバイスに値を書き込む(Writeの実装)
+
+## 3.5.1 Write処理の実装
+
 　最後に、デバイスへのデータの送信を行います。```onSubscribeLockInfo```ファンクション中でdoBeepというファンクションが呼ばれています。このファンクションにブザーを鳴らす処理を追加して行きます。
 
-```
+```javascript
 function doBeep(event){
     if(event===true){
         value = new Uint8Array([0x04]);//(1)
@@ -191,6 +210,8 @@ function doBeep(event){
     }
 }
 ```
+
+## 3.5.2 Write処理の説明
 
 (1) 送信データの作成
 　送信データはUint8Arrayオブジェクトとして表現します。バイト配列を引数に与えてください。今回は1byteなので要素数は1です。
