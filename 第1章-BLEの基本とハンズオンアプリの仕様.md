@@ -42,11 +42,12 @@ BLEの通信ではセントラルとペリフェラルという役割がある�
 WEB Bluetooth APIはWEBブラウザからデバイスに対して直接アクセスできるため、セキュリティ面での懸念があります。そのため、https通信が前提となっていること、デバイスへの接続にはブラウザからのユーザアクションが必要になる点などセキュリテイのための制約があります。
 
 ## 1.3.2 対応プラットフォームの状況
-Windows, Mac, Linuxを問わずChromeブラウザとBleutooth 4.0(BLE対応)の機能をサポートしたPCであれば動作可能です。また、FireFoxやMicrosoft Edge, Safariといったその他のブラウザでも利用できます。(一部ブラウザは別途設定が必要なため、このハンズオンではChromeを利用します。)スマートフォンについては最新のAndroid端末を除いて利用できません。
-　またWEB Bluetooth APIはまだまだ発展途上で、仕様で定義されたAPIの一部しかサポートされていません。実装ブラウザや対応プラットフォーム、サポートされているAPIについては[こちら](https://github.com/WebBluetoothCG/web-bluetooth/blob/master/implementation-status.md)をご覧ください。
+WEB Bluetooth APIは現在のところ仕様の一部分のみがサポートされています。もっとも実装が進んでいるブラウザはChromeブラウザとなります。
+　対応OSはOSX Yosemite以上またはLinux(Kernel 4.6.0以上)でBluezがインストールされていることが必要です。Windwsではデバイスの検索や接続は可能ですがGATTプロトコルが実装されていません。そのため、デバイスのサービスやキャラクタリスティックにアクセスすることができません。また全てのプラットフォームでビーコンのアドバタイズデータを受信するためのAPIは実装されていません。(2017/10/07 現在)
+　その他の実装ブラウザや対応プラットフォーム、サポートされているAPIについては[こちら](https://github.com/WebBluetoothCG/web-bluetooth/blob/master/implementation-status.md)をご覧ください。
 
 ## 1.3.3 WEB Bluetooth APIでできること。
-WEB Bluetooth API は大まかに以下の機能を持っています。この中でBeaconアドバタイズの受信についてはまだ実装されていません。
+WEB Bluetooth API は大まかに以下の機能を持っています。先述のようにこの中でBeaconアドバタイズの受信についてはまだ実装されていません。
 
  * BLEデバイスへの接続
  * GATTサービスキャラクタリスティックへのアクセス
